@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [
     cloudflareTest({
       miniflare: {
-        compatibilityDate: "2026-08-22",
+        compatibilityDate: "2026-11-13",
         d1Databases: ["DB"],
         bindings: {
           CF_API_TOKEN: "test-token",
