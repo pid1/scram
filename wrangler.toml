@@ -1,6 +1,6 @@
 name = "scram"
 main = "src/index.ts"
-compatibility_date = "2026-08-22"
+compatibility_date = "2026-11-13"
 
 # Cloudflare Workers Builds deploys this on push to main. The workflow in
 # .github/workflows/cf-fallback.yml is the fallback for when that does not
