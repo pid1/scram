@@ -1,0 +1,244 @@
+{
+  "schema": "cygnus-project/1",
+  "project": {
+    "slug": "scram",
+    "name": "scram",
+    "owner": "pid1",
+    "kind": "Cloudflare Worker",
+    "tagline": "The spending limit Cloudflare doesn't have",
+    "free": true,
+    "intro": "Cloudflare's budget alerts tell you about a bill. They don't stop it. scram prices your account's usage every 15 minutes and, past a line you set, cuts every Worker off the internet. It never touches code or data, and one call puts it all back.",
+    "status": "stable",
+    "repo_url": "https://github.com/pid1/scram",
+    "license": "Open source, BSD 3-Clause",
+    "license_url": "https://opensource.org/license/bsd-3-clause",
+    "cost": "Nothing. It makes about 2,880 Worker requests a month, well inside the free tier.",
+    "requirements": [
+      "A Cloudflare account, on the Workers Paid plan for this to matter",
+      "Node 22 or later, for setup",
+      "An API token that can read analytics and edit Workers and routes"
+    ],
+    "disclaimer": "scram is an independent project, not affiliated with Cloudflare."
+  },
+  "updated": "2026-12-07",
+  "facts": [
+    {
+      "icon": "scale",
+      "text": "Open source"
+    },
+    {
+      "icon": "timer",
+      "text": "Checks every 15 minutes"
+    },
+    {
+      "icon": "undo-2",
+      "text": "Reversible"
+    }
+  ],
+  "sections": [
+    {
+      "id": "watch",
+      "title": "Watching"
+    },
+    {
+      "id": "act",
+      "title": "When it trips"
+    },
+    {
+      "id": "safe",
+      "title": "Built to be safe"
+    }
+  ],
+  "features": [
+    {
+      "id": "watch",
+      "title": "Know what you've spent today",
+      "line": "scram reads your usage and prices it against Cloudflare's published rates every 15 minutes, meter by meter. Budget alerts are worked out once a day.",
+      "icon": "gauge",
+      "section": "watch",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "watching"
+    },
+    {
+      "id": "trip",
+      "title": "Pulls the plug at your number",
+      "line": "Cross your limit and it removes routes, custom domains, cron schedules and workers.dev addresses, so nothing can run up the bill.",
+      "icon": "octagon-x",
+      "section": "act",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "tripped"
+    },
+    {
+      "id": "preview",
+      "title": "Ask what it would do",
+      "line": "List everything a trip would switch off, at any time, before you trust it with the switch.",
+      "icon": "eye",
+      "section": "safe",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "preview"
+    },
+    {
+      "id": "restore",
+      "title": "One call puts it back",
+      "line": "What it removed is written down first. Restore brings back every route, domain and schedule.",
+      "icon": "undo-2",
+      "section": "act",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "no-delete",
+      "title": "Never deletes your work",
+      "line": "No Worker, code, binding, stored object or database row is ever deleted.",
+      "icon": "shield-check",
+      "section": "act",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "disarmed",
+      "title": "Arrives disarmed",
+      "line": "It watches and reports for as long as you like, and marks trips as dry runs until you arm it.",
+      "icon": "toggle-left",
+      "section": "safe",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "discover",
+      "title": "Covers new projects by itself",
+      "line": "It finds every Worker, route and schedule on each run. There's no list to maintain.",
+      "icon": "radar",
+      "section": "watch",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "protect",
+      "title": "Protect what must stay up",
+      "line": "Name the Workers it must never touch, or choose which kinds of things it may switch off.",
+      "icon": "lock-keyhole",
+      "section": "safe",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "blind",
+      "title": "Says when it can't see",
+      "line": "If a source fails, the total is marked as an undercount. It never reads a blank as zero.",
+      "icon": "triangle-alert",
+      "section": "watch",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "warn",
+      "title": "A warning first",
+      "line": "Get a notification at a lower amount, before anything happens.",
+      "icon": "bell",
+      "section": "watch",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "priced",
+      "title": "Six products priced",
+      "line": "Workers, D1, R2, Durable Objects, Vectorize and Queues.",
+      "icon": "calculator",
+      "section": "watch",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "manual",
+      "title": "A manual trip",
+      "line": "Pull the switch yourself when something is clearly wrong.",
+      "icon": "power",
+      "section": "act",
+      "size": "detail",
+      "status": "shipped"
+    }
+  ],
+  "exhibits": {
+    "watching": {
+      "type": "image",
+      "src": "assets/watching.png",
+      "alt": "scram's status page: $7.58 of $20.00 used this billing cycle, with a table of meters",
+      "caption": "Demo numbers.",
+      "source": "Screenshot in the repo, demo data"
+    },
+    "tripped": {
+      "type": "image",
+      "src": "assets/tripped.png",
+      "alt": "scram's status page after a trip at $23.79, with a Restore everything button",
+      "source": "Screenshot in the repo, demo data"
+    },
+    "preview": {
+      "type": "terminal",
+      "title": "GET /api/preview",
+      "text": "$ curl -H \"Authorization: Bearer $ADMIN_TOKEN\" \\\n    https://YOUR-SCRAM/api/preview\n\n# every route, custom domain, cron and\n# workers.dev address a trip would disable",
+      "source": "README.md, endpoints"
+    }
+  },
+  "steps": [
+    {
+      "title": "Deploy it",
+      "line": "The setup script creates the database and the secrets."
+    },
+    {
+      "title": "Watch",
+      "line": "It prices your usage and records what it would have done."
+    },
+    {
+      "title": "Compare",
+      "line": "Check its number against Billable Usage in the Cloudflare dashboard."
+    },
+    {
+      "title": "Arm it",
+      "line": "Set one secret. Clear it any time to disarm."
+    }
+  ],
+  "install": {
+    "heading": "Install it",
+    "intro": "It runs as a Worker in your own account, so your usage and your token stay there.",
+    "button": "Install it",
+    "commands": [
+      {
+        "label": "Deploy",
+        "code": "git clone https://github.com/pid1/scram && cd scram\nnpm install\nnpx wrangler login\n./scripts/setup.sh\nnpm run deploy"
+      },
+      {
+        "label": "Arm it, when you're ready",
+        "code": "printf 1 | npx wrangler secret put ARMED"
+      }
+    ],
+    "after": "Save the admin token the script prints. It can't be shown again.",
+    "docs_url": "https://github.com/pid1/scram#setup",
+    "docs_label": "Setup guide"
+  },
+  "limits": [
+    {
+      "title": "Faster than 15 minutes gets through",
+      "line": "A spike can spend for up to a check interval, plus the time Cloudflare takes to report usage."
+    },
+    {
+      "title": "It runs on what it polices",
+      "line": "If Cloudflare's API or analytics are down, scram can't act. A failed check notifies you."
+    },
+    {
+      "title": "Storage keeps costing",
+      "line": "Stored data still accrues charges after a trip. scram won't delete it for you."
+    },
+    {
+      "title": "Plan fees aren't covered",
+      "line": "It limits usage charges. Subscriptions such as the $5 Workers plan continue."
+    }
+  ],
+  "assets": {
+    "mark": "assets/mark.svg",
+    "hero": "assets/hero.svg"
+  }
+}
