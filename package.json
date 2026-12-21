@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "A spend kill switch for Cloudflare accounts. Estimates billable usage in near-real time and shuts the account down before the bill runs away.",
   "private": true,
+  "packageManager": "npm@11.21.3",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
