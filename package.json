@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "A spend kill switch for Cloudflare accounts. Estimates billable usage in near-real time and shuts the account down before the bill runs away.",
   "private": true,
+  "packageManager": "npm@11.21.3",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
@@ -15,11 +16,11 @@
     "setup": "./scripts/setup.sh"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.10.1",
-    "@cloudflare/workers-types": "^5.20261129.1",
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@cloudflare/workers-types": "^5.20261210.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "undici": "^7.30.1",
